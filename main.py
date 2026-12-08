@@ -195,8 +195,11 @@ def solve_case(items, W, total_w, total_v):
 
 
 def main():
-    in_dir = "/input"
-    out_dir = "/output"
+    # The server mounts the case at /input and /output; the local
+    # process driver instead passes their stand-ins as environment
+    # variables (MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR).
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = os.listdir(in_dir)
     name = names[0]
     with open(os.path.join(in_dir, name), "rb") as f:
